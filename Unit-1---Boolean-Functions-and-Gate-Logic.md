@@ -57,6 +57,6 @@ quiz is `1 AND (0 OR (NOT (1)))` next... The answer to this is... Not 1 = 0, 0 o
 
 ### Boolean Function examples
 
-f(x, y, z) = (x AND y) OR (NOT(x) AND z)
+`f(x, y, z) = (x AND y) OR (NOT(x) AND z)`
 
 Use x y and z as inputs, if i feed a 1 or 0 into any of these, it will change the result.
