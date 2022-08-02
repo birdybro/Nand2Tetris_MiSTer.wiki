@@ -1,0 +1,1 @@
+Just a way of keeping notes as I go through the course that is publicly available for everyone to see.
