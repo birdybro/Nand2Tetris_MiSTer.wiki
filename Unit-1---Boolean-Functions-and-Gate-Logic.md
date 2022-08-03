@@ -110,3 +110,72 @@ Apply De Morgan's Law again:
 Apply double negation law (don't know what that is but lol he's saying it, thought this was a no pre-reqs course damnit!!):  
 `x OR y` (wtf)
 
+## Unit 1.2 - Boolean Functions Synthesis
+
+Let's take the truth table from last time but have different outputs from the same inputs:
+
+| x | y | z | f |
+| - | - | - | - |
+| 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 |
+
+He's going to show me how to make a function for this by looking at the truth table?! awesome! He said this would be a disjunctive normal form for it lol
+
+Go row by row on the truth table. Focus on the rows that have a value of 1. Then write an expression that gets the value of 1 only at that row that gets them, like this (I will try to do all of them before he presents the answer for exercise):
+
+| x | y | z | f | Boolean Expression             |
+| - | - | - | - | ------------------------------ |
+| 0 | 0 | 0 | 1 | (NOT(x) AND NOT(y) AND NOT(z)) |
+| 0 | 0 | 1 | 0 |                                |
+| 0 | 1 | 0 | 1 | (NOT(x) AND y AND NOT(z))      |
+| 0 | 1 | 1 | 0 |                                |
+| 1 | 0 | 0 | 1 | (x AND NOT(y) AND NOT(z))      |
+| 1 | 0 | 1 | 0 |                                |
+| 1 | 1 | 0 | 0 |                                |
+| 1 | 1 | 1 | 0 |                                |
+
+And I got the same answers he laid out when I unpaused the vid, so yippee! Now to do the rest...
+
+So the way you get a full boolean function that always returns 1 at these 3 locations on the truth table... is EASY. You just OR the boolean expressions together (and then obviously clean them up by applying the laws like earlier I guess?)!
+
+`(NOT(x) AND NOT(y) AND NOT(z)) OR (NOT(x) AND y AND NOT(z)) OR (x AND NOT(y) AND NOT(z))`
+
+They quizzed me on the 2nd entry in the table having an outcome of 1. Well that was ez it's `(NOT(x) AND NOT(y) AND z)`
+
+Next he shows how to break it down, for some reason he skips a step and just turns it into:
+
+`(NOT(x) AND NOT(z)) OR (x AND NOT(y) AND NOT(z))`
+
+He just kinda did it and said you could write it that way, but I want to know why and how he did that... Oh I see, he saw that two of the expressions had (NOT(x) AND NOT(z)), so you just need to account for that combination and have an OR for the rest of what is going on.
+
+`(NOT(x) AND NOT(z)) OR (x AND NOT(y) AND NOT(z))`
+
+this is because in the first two boolean expressions it apparently doesn't matter *what* `y` is when you look at it. you get 1 regardless of what 1 is, only x and z matter, but just for those 2 outcomes.
+
+Anyways, any boolean function can be represented with only AND and NOT operations, you can get rid of OR. This is due to De Morgan's Law, super cool.
+
+### NAND function 
+
+So there is one function that can do all this combined, it's called the NAND function.
+
+| x | y | NAND |
+| - | - | ---- |
+| 0 | 0 | 1    |
+| 0 | 1 | 1    |
+| 1 | 0 | 1    |
+| 1 | 1 | 0    |
+
+`(x NAND y) = NOT(x AND y)`
+
+The quiz asked me what is the negation of NAND(x,x) but the syntax is super confusing. The answer was NOT(x) but I don't really know why and the build up to it didn't make sense. Normally that is like an array or something, but this isn't code, so there must be some pre-requisite knowledge here that's missing.
+
+Any boolean function can be represented with just NAND operations (amazin').
+
+1. `NOT(x)` = `(x NAND x)` (okay this is what `NAND(x,x)` is I think. Noted)
+2. `(x AND y) = ` NOT(x NAND y)` and I *think* this equals... `((x NAND x) NAND (y NAND y))` to get rid of the NOT operation.
