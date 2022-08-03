@@ -178,4 +178,4 @@ The quiz asked me what is the negation of NAND(x,x) but the syntax is super conf
 Any boolean function can be represented with just NAND operations (amazin').
 
 1. `NOT(x)` = `(x NAND x)` (okay this is what `NAND(x,x)` is I think. Noted)
-2. `(x AND y) = ` NOT(x NAND y)` and I *think* this equals... `((x NAND x) NAND (y NAND y))` to get rid of the NOT operation.
+2. `(x AND y)` = `NOT(x NAND y)` and I *think* this equals... `((x NAND x) NAND (y NAND y))` to get rid of the NOT operation.
