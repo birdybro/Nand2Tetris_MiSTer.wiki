@@ -59,4 +59,54 @@ quiz is `1 AND (0 OR (NOT (1)))` next... The answer to this is... Not 1 = 0, 0 o
 
 `f(x, y, z) = (x AND y) OR (NOT(x) AND z)`
 
-Use x y and z as inputs, if i feed a 1 or 0 into any of these, it will change the result.
+Use x y and z as inputs, if i feed a 1 or 0 into any of these, it will change the result. I'll calculate all of these to try and get some repetition learning in:
+
+| x | y | z | f |
+| - | - | - | - |
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+I *think* this is right, let's see the result...
+
+I GOT IT RIGHT!! :)
+
+### Boolean Identities
+
+commutative laws examples:
+* (x AND y) = (y AND x)
+* (x OR y) = (y OR x)
+
+associative law examples:
+* (x AND (y AND z)) = ((x AND y) AND z)
+* (x OR (y OR z)) = ((x OR y) OR z)
+
+distributive law examples:
+* (x AND (y OR z)) = (x AND y) OR (x AND z)
+* (x OR (y AND z)) = (x OR y) AND (x OR z)
+
+De Morgan law examples (this one confuses me a little, but i got it after a sec):
+* NOT(x AND y) = NOT(x) OR NOT(y)
+* NOT(x OR y) = NOT(x) AND NOT(y)
+
+They quizzed me on what the results should be to prove De Morgan's Law, and I passed, correct on both answers :)
+
+### Boolean Algebra
+
+`NOT(NOT(x) AND NOT(x OR y))`  
+Apply De Morgan's law and:  
+`NOT(NOT(x) AND (NOT(x) AND NOT(y)))`  
+Apply associative law:  
+`NOT((NOT(x) AND NOT(x)) AND NOT(y))`  
+the phrase `NOT(x) AND NOT(x)` can be simplified to just `NOT(x)` because like `1 AND 1` is the only way to get 1 and the only way to get that is `NOT(0)` which x are the same, so if x is ever 0 then this will always be 1, so it's the same thing. He explains it some other academic'y way that I don't find easy to understand. It's called the law of idempotence though or something so we'll do that below:  
+`NOT(NOT(x) AND NOT(y))`  
+Apply De Morgan's Law again:  
+`NOT(NOT(x)) OR NOT(NOT(y))`  
+Apply double negation law (don't know what that is but lol he's saying it, thought this was a no pre-reqs course damnit!!):  
+`x OR y` (wtf)
+
