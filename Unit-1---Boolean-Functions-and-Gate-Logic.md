@@ -239,6 +239,16 @@ He gave a diagram example with related HDL code like this:
 
 ![image](https://user-images.githubusercontent.com/16388068/182742264-0996d420-23e0-4f66-9693-19f74bffa8e1.png)
 
-he will put out stub files and we have to add the code. for each of these files we look at the description, describe the diagram one chip part at a time.
+He will put out stub files and we have to add the code. for each of these files we look at the description, describe the diagram one chip part at a time.
 
-Hopefully this HDL he showed isn't some new syntax for an imaginary HDL i have to learn LMAO, that would be annoying. anyways, i should do it regardless, will be a useful exercise anyways
+Hopefully this HDL he showed isn't some new syntax for an imaginary HDL I have to learn LMAO, that would be annoying. Anyways, I should do it regardless, will be a useful exercise anyways.
+
+What is this HDL syntax???
+
+![image](https://user-images.githubusercontent.com/16388068/182742991-e61c7ceb-6848-4f0b-b91b-4b24065c1de1.png)
+
+Super bizarre.
+
+Still no project assigned, but this is a lot of stuff to take in and absorb so that's okay. The HDL is one that they made to be minimal and simple like verilog, but has a lot less syntax and special words to worry about, it's made for gates only it seems. No complex behavioral syntax to call to infer complex higher level stuff later.
+
+Textbook Appendix A has the reference to all their HDL. Will probably need it for an exercise soon.
