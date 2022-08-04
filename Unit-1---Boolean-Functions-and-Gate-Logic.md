@@ -224,3 +224,21 @@ AND gate physical circuit:
 
 OR gate physical circuit:  
 ![image](https://user-images.githubusercontent.com/16388068/182738449-56353949-7f0c-40e8-8c83-b5afb376b7a0.png)
+
+## Unit 1.4 - Hardware Description Language
+
+I know that one!! (sorta)
+
+He goes over an xor gate, introduces the concept of HDL which makes sense to me, shows a vague verilog'y pseudocode example of an xor gate to differentiate the input and output ports, the declaration of the module, and there is a "parts" section which would be the description of the logic in verilog i believe.
+
+He says instead of first trying to build the xor gate, assume we already have an and gate, not gate, and or gate, and build the xor gate from those existing components. you first look at the truth table, come up with the rules for it, then come up with a gate logic diagram. I really am going to download a program that lets me plot these out so i can do extra repetition since that helps me learn, the diagram stuff would help me a lot.
+
+I landed on this for now --> https://github.com/tallsop/BoolGate - since it's cute and simple, we'll see how that goes, i only need to focus on using these basic elementary gates so i think it will be fine.
+
+He gave a diagram example with related HDL code like this:
+
+![image](https://user-images.githubusercontent.com/16388068/182742264-0996d420-23e0-4f66-9693-19f74bffa8e1.png)
+
+he will put out stub files and we have to add the code. for each of these files we look at the description, describe the diagram one chip part at a time.
+
+Hopefully this HDL he showed isn't some new syntax for an imaginary HDL i have to learn LMAO, that would be annoying. anyways, i should do it regardless, will be a useful exercise anyways
