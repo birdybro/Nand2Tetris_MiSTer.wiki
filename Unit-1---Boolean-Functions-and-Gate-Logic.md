@@ -179,3 +179,48 @@ Any boolean function can be represented with just NAND operations (amazin').
 
 1. `NOT(x)` = `(x NAND x)` (okay this is what `NAND(x,x)` is I think. Noted)
 2. `(x AND y)` = `NOT(x NAND y)` and I *think* this equals... `((x NAND x) NAND (y NAND y))` to get rid of the NOT operation.
+
+## Unit 1.3 - Logic Gates
+
+Logic gates:
+* elementary (NAND, AND, OR, Not, etc...) simple individual gates
+* composite (Mux, Adder, etc...) made up multiple elementary logic gates
+
+Nand gate diagram:
+
+![image](https://user-images.githubusercontent.com/16388068/182737778-2282828a-ff8d-4c16-b7f8-e14f4c33be37.png)
+
+functional spec of a nand gate in pseudo code i guess:
+
+`if (a==1 and b==1) then out=0 else out=1`
+
+NAND gate truth table (already did this earlier, but repetition is key):
+
+| x | y | NAND |
+| - | - | ---- |
+| 0 | 0 | 1    |
+| 0 | 1 | 1    |
+| 1 | 0 | 1    |
+| 1 | 1 | 0    |
+
+the NAND gate's truth table is the inverse of the OR gate's truth table, interesting.
+
+elementary logic gates diagrams and functional spec:
+
+![image](https://user-images.githubusercontent.com/16388068/182737942-d5b01ad4-619c-4532-b69d-d689d0051013.png)
+
+composite gates examples:
+
+![image](https://user-images.githubusercontent.com/16388068/182737973-00428037-1f57-47f9-be4b-e67ec2edf2fb.png)
+
+*note: the order of the input bits in this composite logic gate does not matter, due to the associative law* (i had to go look that up again since it was interesting) :)
+
+circuit implementations:
+
+you can make these logic gates using physical hardware circuits, like with a lightbulb turning on with two light switches. this is a good analogy he's drawing:
+
+AND gate physical circuit:  
+![image](https://user-images.githubusercontent.com/16388068/182738425-38b666c1-62be-4433-987f-0fd3ab8926e6.png)
+
+OR gate physical circuit:  
+![image](https://user-images.githubusercontent.com/16388068/182738449-56353949-7f0c-40e8-8c83-b5afb376b7a0.png)
