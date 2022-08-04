@@ -233,7 +233,7 @@ He goes over an xor gate, introduces the concept of HDL which makes sense to me,
 
 He says instead of first trying to build the xor gate, assume we already have an and gate, not gate, and or gate, and build the xor gate from those existing components. you first look at the truth table, come up with the rules for it, then come up with a gate logic diagram. I really am going to download a program that lets me plot these out so i can do extra repetition since that helps me learn, the diagram stuff would help me a lot.
 
-I landed on this for now --> https://github.com/tallsop/BoolGate - since it's cute and simple, we'll see how that goes, i only need to focus on using these basic elementary gates so i think it will be fine.
+I landed on this for now --> ~~https://github.com/tallsop/BoolGate~~ (edit: doesn't work for shit, i'll just ignore this now, i'm getting distracted) - since it's cute and simple, we'll see how that goes, i only need to focus on using these basic elementary gates so i think it will be fine.
 
 He gave a diagram example with related HDL code like this:
 
@@ -252,3 +252,19 @@ Super bizarre.
 Still no project assigned, but this is a lot of stuff to take in and absorb so that's okay. The HDL is one that they made to be minimal and simple like verilog, but has a lot less syntax and special words to worry about, it's made for gates only it seems. No complex behavioral syntax to call to infer complex higher level stuff later.
 
 Textbook Appendix A has the reference to all their HDL. Will probably need it for an exercise soon.
+
+## Unit 1.5 - Hardware Simulation
+
+Hardware sim in a nutshell, load HDL into hw simulator, test the operations on that chip **interactive**ly. also you can write a test script to test operations on that chip in a **script-based** method. Also you can record output of the simulation into a file, and you can compare the output of the various simulation results of your circuit with another program they made.
+
+He goes over the hw simulator, the interactive simulation can be too tedious, script based testing is preferable once you get to larger and complex circuits.
+
+*side note:* Their hw simulator keeps crashing for me, it's broken in windows. i am also getting triggered just by reading their custom HDL syntax lol, i already know a decent amount of verilog syntax and consider it easy, i might just do it my own way and use it as an excuse to learn model sim or do some simpler simulation. or maybe i do repetition by rewriting all i do in both their weird hdl and in my own. also going to try and use wsl2+ubuntu now for loading the hw simulator since it's basically broken in windows 11. anyways... I might just do this in verilog and use the nand2tetris as a reference to the steps and the general concepts, i don't think i truly need to be using all of their hardware all along, but i do want to submit the projects and get the certificate since that would be cool. i dunno... ah well, i'll figure it out as i go along!!
+
+He's kind of describing the general concepts of methods to make a design, not super specific important stuff, just giving you an idea of how the process goes at a company or something like that. Kind of a cool overview personally, I never looked at it this way before:
+
+![image](https://user-images.githubusercontent.com/16388068/182749331-4ae11541-dee4-47c5-ae10-1aa2ff4224eb.png)
+
+He says that he and the other course instructors play the role of the system architect in this analogy.
+
+No quizzes this time, kind of an overview of the workflow i guess for simulation which wasn't too critical or bad, seems like a very intuitive process. I never usually have problems understanding the tools.
