@@ -268,3 +268,32 @@ He's kind of describing the general concepts of methods to make a design, not su
 He says that he and the other course instructors play the role of the system architect in this analogy.
 
 No quizzes this time, kind of an overview of the workflow i guess for simulation which wasn't too critical or bad, seems like a very intuitive process. I never usually have problems understanding the tools.
+
+## Unit 1.6 - Multi-Bit Buses
+
+### Arrays of Bits
+* Sometimes we manipulate "together" an array of bits.
+* It is conceptually convenient to think about such a group of bits as a single entity, sometimes termed "bus".
+* HDLs will usually provide some convenient notation for handling these buses.
+
+Example:
+
+![image](https://user-images.githubusercontent.com/16388068/182992186-3068bdbf-359b-4a59-a7f3-b18782e90d5e.png)
+
+This has 32 wires feeding into it and 16 out, but it's more convenient to think of it as having 2 values feeding in and 1 value feeding out.
+
+Example of their version of HDL describing that chip:
+
+![image](https://user-images.githubusercontent.com/16388068/182992364-16e90d9b-bc27-43a3-87d8-3343913d28e1.png)
+
+Example of adding 3 16-bit values using their HDL type:
+
+![image](https://user-images.githubusercontent.com/16388068/182992505-85f03984-217d-4ebb-96a3-35695b86fca3.png)
+
+Asked me a syntax question for their HDL, pretty easy, was about how bits go from 15 downto 0 (or in this case 0 upto 15) for a 16-bit bus representation.
+
+Another example of working with buses:
+
+![image](https://user-images.githubusercontent.com/16388068/182992987-e21747ee-bb2a-44ef-b26d-0944a75b6b44.png)
+
+The question they asked was a bit confusing, but I think I get it. I think it's because I'm used to the languages VHDL and Verilog currently so their language trips me up a bit for some of the address handling.
