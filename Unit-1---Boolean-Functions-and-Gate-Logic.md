@@ -297,3 +297,71 @@ Another example of working with buses:
 ![image](https://user-images.githubusercontent.com/16388068/182992987-e21747ee-bb2a-44ef-b26d-0944a75b6b44.png)
 
 The question they asked was a bit confusing, but I think I get it. I think it's because I'm used to the languages VHDL and Verilog currently so their language trips me up a bit for some of the address handling.
+
+## Unit 1.7 - Project 1 Overview
+
+![image](https://user-images.githubusercontent.com/16388068/182993700-7ce5d83d-9788-4fee-a320-87a59f30a6b2.png)
+
+Seems simple enough... I hope???!?!
+
+Categorized view of the chips we will build from a sec ago:
+
+![image](https://user-images.githubusercontent.com/16388068/182993883-7a3bd5bf-f168-48e1-a13e-3e1f4d5bfe9e.png)
+
+He will focus so far on just the Mux, DMux, And16, and Mux4Way16 currently to show us how to do it.
+
+### Multiplexor (Mux) and Demultiplexor (DMux)
+
+3 inputs, a+b+sel, chip select. If chip select is low (0), out=a, if chip select is high (1), out=b. Or like this example image:
+
+![image](https://user-images.githubusercontent.com/16388068/182994194-bc811eff-5db6-467b-9069-871883aa5134.png)
+
+How is mux logic used in programmable gates? He gives an example of an AndMuxOr:
+
+![image](https://user-images.githubusercontent.com/16388068/182994411-208ec0f1-5d08-4021-bb4b-049c76f82802.png)
+
+How do we build a multiplexor? Our system architect gives us this, we have to make the Mux ourself :)
+
+![image](https://user-images.githubusercontent.com/16388068/182994795-8a6bd7d3-72bd-44b6-8365-7fa840d02a87.png)
+
+Next a DMux, which is an inverse of a Mux, it's a demultiplexor. Here's the stub file from the system architect:
+
+![image](https://user-images.githubusercontent.com/16388068/182994957-686cd556-9f4f-45f7-ae48-210e784ef37b.png)
+
+### And16
+
+Two 16-bit busses in, one 16-bit bus comes out. Basically it's a way to AND operation both of the entire busses. Here's the example slide:
+
+![image](https://user-images.githubusercontent.com/16388068/183000008-a47aed23-c58a-4a58-b7e9-32dfead6ab47.png)
+
+### Multi-way variants
+
+This kinda combines the last two explained.
+
+16-bit 4-way multiplexor (Mux4Way16) example:
+
+![image](https://user-images.githubusercontent.com/16388068/183000112-fab4e73c-8ccf-4e96-919b-ddf3e1cf8952.png)
+
+### How to build each of these gates?
+
+He uses xor as an example of how to do this (I think I did this correctly already but we'll see):
+
+![image](https://user-images.githubusercontent.com/16388068/183000270-ff28107c-dd7c-405d-b35a-67f14bdf3281.png)
+
+If my test runs and my chip outputs the same as their compare file, then I successfully finished that chip and I can develop the next one.
+
+### HACK Chipset API comments
+
+He's explaining the names of the input output pins? If the gates that you use are off-the-shelf gates or part of the hack chipset api, they already provide all of that information about how to use them, like this:
+
+![image](https://user-images.githubusercontent.com/16388068/183000550-358f1aaa-73e6-4602-a764-5322d79f2147.png)
+
+The information is there! :)
+
+Their method of using built-in chips differently is dependent upon the name of the file, which is funny, so they don't self-describe the modules with a module name and they don't use a file list upon their relative compilation (aka simulation). Probably to just cut down performance requirements since it's so old.
+
+He says to use as few chips as possible, but the project is also to make the whole thing from nand. I think my nand only elementary gates is sufficient for that, but could I make more composite gates than the course specifies to cut down on time? Maybe later I make a refactored HACK computer and do it the "verilog" way where I'm not manually making these gates and parsing them out to separate files, I could describe the behavior of the computer instead and all the logic gets inferred by Quartus. I dunno, would be cool if I got that advanced. One step at a time man... one step at a time...
+
+He said a chip cannot be used in it's own implementation. There is no recursion in HDL. I am pretty sure that's the same in verilog and vhdl so yeah. You can define more "chips" (aka modules) within the same file in these languages, but their custom simple HDL doesn't permit that.
+
+For their custom hdl, their bit indexes are ordered right to left (0 upto 15 instead of 15 downto 0). Their simulator probably can't work both ways.
