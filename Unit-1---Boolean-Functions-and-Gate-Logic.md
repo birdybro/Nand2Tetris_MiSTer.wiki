@@ -365,3 +365,7 @@ He says to use as few chips as possible, but the project is also to make the who
 He said a chip cannot be used in it's own implementation. There is no recursion in HDL. I am pretty sure that's the same in verilog and vhdl so yeah. You can define more "chips" (aka modules) within the same file in these languages, but their custom simple HDL doesn't permit that.
 
 For their custom hdl, their bit indexes are ordered right to left (0 upto 15 instead of 15 downto 0). Their simulator probably can't work both ways.
+
+## Unit 1.8 - Perspectives
+
+This unit is devoted to some typical questions that come up at the end of each unit. Not really that important, but I'm glad to hear their Q and A session.
