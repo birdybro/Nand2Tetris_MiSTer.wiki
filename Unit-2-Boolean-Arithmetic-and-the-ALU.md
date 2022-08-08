@@ -121,3 +121,10 @@ CHIP Add16 {
 ```
 
 First try and it works! Awesome!
+
+## Unit 2.3 - Negative numbers
+
+He goes over two different ways to do negative numbers in binary, either through signed bits (something I know already, could use a mux to use the MSB as the selector bit and swap between using negative or positive) or through 2's complement (which frees up more bits and supposedly pretty much everyone uses today).
+
+![image](https://user-images.githubusercontent.com/16388068/183515091-925f061c-992d-48cb-a4e3-62e588b21eb6.png)
+
