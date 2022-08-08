@@ -81,4 +81,43 @@ CHIP FullAdder {
 }
 ```
 
-And it works! :)
+And it works! :) Next is the 16-bit Adder (ez...?):
+
+```
+|        a         |        b         |       out        |
+| 0000000000000000 | 0000000000000000 | 0000000000000000 |
+| 0000000000000000 | 1111111111111111 | 1111111111111111 |
+| 1111111111111111 | 1111111111111111 | 1111111111111110 |
+| 1010101010101010 | 0101010101010101 | 1111111111111111 |
+| 0011110011000011 | 0000111111110000 | 0100110010110011 |
+| 0001001000110100 | 1001100001110110 | 1010101010101010 |
+```
+
+The truth tables from the comparison file aren't as useful for me immediately with these wider bit chips :P hence why they probably don't test every single possible outcome, it would be too long. This just gives you the idea. Anyways... This might be something like the other 16-bit chips we did earlier, however... I think I need to string the outputs of the full adders into one another, but how? Maybe need to mux the carry select as an on or off? So I think I'll need to at the bare minimum take in the 16 bits, this will be 15 full adders and the 16th will be a half adder since I don't need to worry about the most significant carry bit. So actually it's a half adder first because I need to get the carry started off as the "selector" bit for whether there is a carry or not (a). And... first test of what I just wrote and it works!!
+
+```
+CHIP Add16 {
+    IN a[16], b[16];
+    OUT out[16];
+
+    PARTS:
+    HalfAdder (           a=a[0],  b=b[0],  sum=out[0],  carry=carry0 );
+    FullAdder (a=carry0,  b=a[1],  c=b[1],  sum=out[1],  carry=carry1 );
+    FullAdder (a=carry1,  b=a[2],  c=b[2],  sum=out[2],  carry=carry2 );
+    FullAdder (a=carry2,  b=a[3],  c=b[3],  sum=out[3],  carry=carry3 );
+    FullAdder (a=carry3,  b=a[4],  c=b[4],  sum=out[4],  carry=carry4 );
+    FullAdder (a=carry4,  b=a[5],  c=b[5],  sum=out[5],  carry=carry5 );
+    FullAdder (a=carry5,  b=a[6],  c=b[6],  sum=out[6],  carry=carry6 );
+    FullAdder (a=carry6,  b=a[7],  c=b[7],  sum=out[7],  carry=carry7 );
+    FullAdder (a=carry7,  b=a[8],  c=b[8],  sum=out[8],  carry=carry8 );
+    FullAdder (a=carry8,  b=a[9],  c=b[9],  sum=out[9],  carry=carry9 );
+    FullAdder (a=carry9,  b=a[10], c=b[10], sum=out[10], carry=carry10);
+    FullAdder (a=carry10, b=a[11], c=b[11], sum=out[11], carry=carry11);
+    FullAdder (a=carry11, b=a[12], c=b[12], sum=out[12], carry=carry12);
+    FullAdder (a=carry12, b=a[13], c=b[13], sum=out[13], carry=carry13);
+    FullAdder (a=carry13, b=a[14], c=b[14], sum=out[14], carry=carry14);
+    FullAdder (a=carry14, b=a[15], c=b[15], sum=out[15], carry=carry15);
+}
+```
+
+First try and it works! Awesome!
