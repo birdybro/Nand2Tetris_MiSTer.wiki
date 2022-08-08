@@ -49,4 +49,36 @@ CHIP HalfAdder {
 }
 ```
 
-Success! :)
+Success! :) The full adder is next X_X
+
+```
+|   a   |   b   |   c   |  sum  | carry |
+|   0   |   0   |   0   |   0   |   0   |
+|   0   |   0   |   1   |   1   |   0   |
+|   0   |   1   |   0   |   1   |   0   |
+|   0   |   1   |   1   |   0   |   1   |
+|   1   |   0   |   0   |   1   |   0   |
+|   1   |   0   |   1   |   0   |   1   |
+|   1   |   1   |   0   |   0   |   1   |
+|   1   |   1   |   1   |   1   |   1   |
+```
+
+So this one is a bit confusing but I think I can get it... Essentially the sum is (at the end of things) either an Xor or an XNor operation. The carry is either And or an Or operation. So I need a way to get em to that point but it has 3 inputs which is weird. Actually, not too bad, remember the Mux chip? ;) Just need to use a Mux for column a to select, and then a b in, and i guess the out might be something I'll have to pipe into something else to separate the carry and sum? I'll have to test that out let's see... Since the sum row is either Xor or Xnor (apparently they dont' have a built in Xnor, I forgot I made it out of 5 nand for fun lol), so I'll take the output of the xor of b and c and negate it for an Xnor sum output, and mux that to select the proper sum set of rows in the truth table. Then do the same thing but with And and Or operations into a Mux for the carry.
+
+```
+CHIP FullAdder {
+    IN a, b, c;  // 1-bit inputs
+    OUT sum,     // Right bit of a + b + c
+        carry;   // Left bit of a + b + c
+
+    PARTS:
+    Xor  (a=b, b=c, out=XorSum);
+    Not  (in=XorSum, out=XnorSum);
+    Mux  (a=XorSum, b=XnorSum, sel=a, out=sum);
+    And  (a=b, b=c, out=AndCarry);
+    Or   (a=b, b=c, out=OrCarry);
+    Mux  (a=AndCarry, b=OrCarry, sel=a, out=carry);
+}
+```
+
+And it works! :)
