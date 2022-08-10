@@ -201,3 +201,27 @@ The beauty of the ALU is that we can build it from all the other chips they had 
 
 * all chips from project 1 can be used (at least the ones that match the builtin chips)
 * build halfadder, fulladder, add16, inc16 (completed these 4 already), and the ALU (starting on this now)
+
+the Hack ALU truth table converted to markdown (essentially)
+
+| x\[16\]      | y\[16\]      | zx  | nx   | zy  | ny   | f             | no       | out\[16\]     | zr          | ng         |
+| ------------ | ------------ | --- | ---- | --- | ---- | ------------- | -------- | ------------- | ----------- | ---------- |
+| 16-bit input | 16-bit input | x=0 | x=!x | y=0 | y=!y | out=x+y : x&y | out=!out | 16-bit output | if out == 0 | if out < 0 |
+| x            | y            | 1   | 0    | 1   | 0    | 1             | 0        | 0             | ?           | ?          |
+| x            | y            | 1   | 1    | 1   | 1    | 1             | 1        | 1             | ?           | ?          |
+| x            | y            | 1   | 1    | 1   | 0    | 1             | 0        | \-1           | ?           | ?          |
+| x            | y            | 0   | 0    | 1   | 1    | 0             | 0        | x             | ?           | ?          |
+| x            | y            | 1   | 1    | 0   | 0    | 0             | 0        | y             | ?           | ?          |
+| x            | y            | 0   | 0    | 1   | 1    | 0             | 1        | !x            | ?           | ?          |
+| x            | y            | 1   | 1    | 0   | 0    | 0             | 1        | !y            | ?           | ?          |
+| x            | y            | 0   | 0    | 1   | 1    | 1             | 1        | \-x           | ?           | ?          |
+| x            | y            | 1   | 1    | 0   | 0    | 1             | 1        | \-y           | ?           | ?          |
+| x            | y            | 0   | 1    | 1   | 1    | 1             | 1        | x+1           | ?           | ?          |
+| x            | y            | 1   | 1    | 0   | 1    | 1             | 1        | y+1           | ?           | ?          |
+| x            | y            | 0   | 0    | 1   | 1    | 1             | 0        | x-1           | ?           | ?          |
+| x            | y            | 1   | 1    | 0   | 0    | 1             | 0        | y-1           | ?           | ?          |
+| x            | y            | 0   | 0    | 0   | 0    | 1             | 0        | x+y           | ?           | ?          |
+| x            | y            | 0   | 1    | 0   | 0    | 1             | 1        | x-y           | ?           | ?          |
+| x            | y            | 0   | 0    | 0   | 1    | 1             | 1        | y-x           | ?           | ?          |
+| x            | y            | 0   | 0    | 0   | 0    | 0             | 0        | x&y           | ?           | ?          |
+| x            | y            | 0   | 1    | 0   | 1    | 0             | 1        | x|y           | ?           | ?          |
