@@ -225,3 +225,5 @@ the Hack ALU truth table converted to markdown (essentially)
 | x            | y            | 0   | 0    | 0   | 1    | 1             | 1        | y-x           | ?           | ?          |
 | x            | y            | 0   | 0    | 0   | 0    | 0             | 0        | x&y           | ?           | ?          |
 | x            | y            | 0   | 1    | 0   | 1    | 0             | 1        | x\|y           | ?           | ?          |
+
+ng is the most difficult one to figure out for me... I need to catch for no as a selector signal, since all 2's complement negatives are inverted final outputs I think. So I'll need a mux, it's 16-bits wide, so I'll need a mux16. A positive number like 12 inverted would be 0 as the output of the most significant bit of a 4-bit wide, so the same should be true here. The problem is, if the positive number is 8 as the output, then inverting the most significant bit would read true, but that's not necessarily negative, so what gives?
