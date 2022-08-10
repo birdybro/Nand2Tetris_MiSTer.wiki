@@ -152,3 +152,6 @@ He talks about a Von Neumann architecture and how within the CPU there is the AL
 ![image](https://user-images.githubusercontent.com/16388068/183787199-fefdbbd4-7814-4d83-b275-a0dd5b133ccf.png)
 
 Essentially what I'm seeing is... each select bit should probably be handled by a mux or a series of mux's, the outputs describe the boolean function to do (either for arithmetic or logical operations), so like if it says x-y then i need to do an inversion on one input and add 1 to do the 2's complement subtraction, then add them together, so an add16 with a few other things being used to feed into it. for some of the others they are easy like x+1 and y+1 would just be an Inc16 for both of them. when I look at the select bits --> outputs truth table, that's where I should write out my boolean expressions and then simplify to determine how to setup the cs logic.
+
+![image](https://user-images.githubusercontent.com/16388068/183787807-b6c5c9d7-c23e-410b-b0fc-2a0583b9f8b4.png)
+
