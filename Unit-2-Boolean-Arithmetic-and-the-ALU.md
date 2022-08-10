@@ -128,3 +128,14 @@ He goes over two different ways to do negative numbers in binary, either through
 
 ![image](https://user-images.githubusercontent.com/16388068/183515091-925f061c-992d-48cb-a4e3-62e588b21eb6.png)
 
+He then goes over 2's complement method of doing negative numbers and the easy trick to calculate it and to do arithmetic. In general for a 2's complement of a 4-bit number, if you take the example of the number 5 (0101) you invert the bits (1010) and add 1 (1011). In this case the 1011 is -5 represented in 2's complement binary. Then you can add that 2's complement number together with another number like we did before and it is like (11) + (-5) = 0, etc...
+
+```
+1011 +
+1011 =
+------
+0110
+```
+
+11 + (-5) = 6! see, ez
+
