@@ -151,7 +151,38 @@ He talks about a Von Neumann architecture and how within the CPU there is the AL
 
 ![image](https://user-images.githubusercontent.com/16388068/183787199-fefdbbd4-7814-4d83-b275-a0dd5b133ccf.png)
 
-Essentially what I'm seeing is... each select bit should probably be handled by a mux or a series of mux's, the outputs describe the boolean function to do (either for arithmetic or logical operations), so like if it says x-y then i need to do an inversion on one input and add 1 to do the 2's complement subtraction, then add them together, so an add16 with a few other things being used to feed into it. for some of the others they are easy like x+1 and y+1 would just be an Inc16 for both of them. when I look at the select bits --> outputs truth table, that's where I should write out my boolean expressions and then simplify to determine how to setup the cs logic.
+Essentially what I'm seeing is... each select bit should probably be handled by a mux or a series of mux's, the outputs describe the boolean function to do (either for arithmetic or logical operations), so like if it says x-y then i need to do an inversion on one input and add 1 to do the 2's complement subtraction, then add them together, so an add16 with a few other things being used to feed into it. for some of the others they are easy like x+1 and y+1 would just be an Inc16 for both of them. when I look at the select bits --> outputs truth table, that's where I should write out my boolean expressions and then simplify to determine how to setup the cs logic. He gives us the truth table, and in fact that is represented somewhat in the comparison file, but more abstracted since I didn't know what each of the outputs "ought" to be.
 
 ![image](https://user-images.githubusercontent.com/16388068/183787807-b6c5c9d7-c23e-410b-b0fc-2a0583b9f8b4.png)
 
+He provided an example of how to do the arithmetic operations in the hw simulator to test it:
+
+![image](https://user-images.githubusercontent.com/16388068/183788643-f86ad49d-6e78-4bd9-8ef0-856ebe336cf3.png)
+
+Here's the same example but boolean logic (binary i/o):
+
+![image](https://user-images.githubusercontent.com/16388068/183788728-b5069797-cbe5-4576-a8a4-d06407da4208.png)
+
+He then goes over how their ALU operates regarding the select bits and their functions.
+
+* zx - if zx is 1 then x=0 (x=false)
+* nx - if nx is 1 then x=!x (Not(x))
+* zy - if zy is 1 then y=0 (y=false)
+* ny - if ny is 1 then y=!y (Not(y))
+* f - if f is 1 then out=x+y else out=x&y (will need a mux here with one output being a fMuxAnd16 (0) and another being an fMuxAdd16 (1))
+* no - if no is 1 then out=!out (Not(out))
+* out - out(x,y)=
+
+![image](https://user-images.githubusercontent.com/16388068/183789471-d08139b9-52fb-4575-8b82-1f653bcf0f15.png)
+
+So he shows an operation example to compute !x
+
+![image](https://user-images.githubusercontent.com/16388068/183789935-2851cce7-f815-472e-b553-989335e2e867.png)
+
+It's apparent to me that the select bits are sequential. the zy has to come before ny for some reason if both are enabled. Read the truth table from left to right for the select bits.
+
+Another good example for y-x:
+
+![image](https://user-images.githubusercontent.com/16388068/183790140-a2933cb7-84a0-42bf-8c25-9fbf59780b24.png)
+
+Looks like you can do 2's complement subtraction by negating y here, then adding them together, then negating the output.... so you don't need to add 1. `(x) + (~y + 1) = f` is also the same as `~((x) + (~y)) = f` !!! Mind=blown! :P well it's just the various boolean algebra laws again at work.
