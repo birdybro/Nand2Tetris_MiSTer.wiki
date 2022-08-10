@@ -224,4 +224,4 @@ the Hack ALU truth table converted to markdown (essentially)
 | x            | y            | 0   | 1    | 0   | 0    | 1             | 1        | x-y           | ?           | ?          |
 | x            | y            | 0   | 0    | 0   | 1    | 1             | 1        | y-x           | ?           | ?          |
 | x            | y            | 0   | 0    | 0   | 0    | 0             | 0        | x&y           | ?           | ?          |
-| x            | y            | 0   | 1    | 0   | 1    | 0             | 1        | x|y           | ?           | ?          |
+| x            | y            | 0   | 1    | 0   | 1    | 0             | 1        | x\|y           | ?           | ?          |
