@@ -186,3 +186,13 @@ Another good example for y-x:
 ![image](https://user-images.githubusercontent.com/16388068/183790140-a2933cb7-84a0-42bf-8c25-9fbf59780b24.png)
 
 Looks like you can do 2's complement subtraction by negating y here, then adding them together, then negating the output.... so you don't need to add 1. `(x) + (~y + 1) = f` is also the same as `~((x) + (~y)) = f` !!! Mind=blown! :P well it's just the various boolean algebra laws again at work.
+
+They did a quiz and I passed it, it was asking what the undefined function of a combination of bits would be, and it turned out to be just 0 (out=0).
+
+The ALU also has output control bits.
+
+![image](https://user-images.githubusercontent.com/16388068/183792839-a8c89616-3abf-483d-b117-9e089cf6c855.png)
+
+The beauty of the ALU is that we can build it from all the other chips they had me develop already. :)
+
+![image](https://user-images.githubusercontent.com/16388068/183793065-e8e47ca9-1b03-40c4-a62e-7a8223177df1.png)
