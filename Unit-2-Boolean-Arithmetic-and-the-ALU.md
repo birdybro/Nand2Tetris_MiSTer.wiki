@@ -196,3 +196,8 @@ The ALU also has output control bits.
 The beauty of the ALU is that we can build it from all the other chips they had me develop already. :)
 
 ![image](https://user-images.githubusercontent.com/16388068/183793065-e8e47ca9-1b03-40c4-a62e-7a8223177df1.png)
+
+## Unit 2.5 - Project 2 Overview
+
+* all chips from project 1 can be used (at least the ones that match the builtin chips)
+* build halfadder, fulladder, add16, inc16 (completed these 4 already), and the ALU (starting on this now)
