@@ -139,3 +139,16 @@ He then goes over 2's complement method of doing negative numbers and the easy t
 
 11 + (-5) = 6! see, ez
 
+## Unit 2.4 - Arithmetic Logic Unit (ALU)
+
+He talks about a Von Neumann architecture and how within the CPU there is the ALU. ALU takes 2 regular inputs, a 3rd input that is computed (a function input) using a family of predefined arithmetic (addition, multiplication, division, etc...) and logical (And, Or, Xor, etc...) functions. Then the outputs are the results of these functions. Here's the Hack ALU diagram and description:
+
+* two 16-bit inputs, 2's complement values
+* one 16-bit output, 2's complement values
+* six control 1-bit inputs that select which function to use (zx, nx, zy, ny, f, no)
+* can compute one out of a family of 18 functions
+* outputs two 1-bit values (zr, ng)
+
+![image](https://user-images.githubusercontent.com/16388068/183787199-fefdbbd4-7814-4d83-b275-a0dd5b133ccf.png)
+
+Essentially what I'm seeing is... each select bit should probably be handled by a mux or a series of mux's, the outputs describe the boolean function to do (either for arithmetic or logical operations), so like if it says x-y then i need to do an inversion on one input and add 1 to do the 2's complement subtraction, then add them together, so an add16 with a few other things being used to feed into it. for some of the others they are easy like x+1 and y+1 would just be an Inc16 for both of them. when I look at the select bits --> outputs truth table, that's where I should write out my boolean expressions and then simplify to determine how to setup the cs logic.
