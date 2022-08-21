@@ -1,7 +1,13 @@
 This module is about building the main memory unit. We build flip flop gates, one-bit registers, and then n-bit registers. Different from the previous 2 steps where everything was combinational logic, We will get into clocked sequential logic as well.
 
-# Unit 3.1 - Sequential logic
+## Unit 3.1 - Sequential logic
 
 Time to deal with time :) this is an area I kinda need to round out knowledge on so I look forward to it. There's state management basics in here too. He shows an example of a for loop sort of (it's actually misleading to think of for i = 1 .. 100 as a for loop imo in hdl, it's more like another more complicated abstracted boolean algebra sorta? but i guess software it's the same when whittled down at the end of the day right?).
 
 Clock goes up and down at a fixed rate, each cycle of it going down and then up is counted up as a time unit, so clk 0 --> 1 = time(1), then again clk 0 --> 1 = time(2). Looks like I'll have to make a "ticktock" file of sorts as a first step? Not sure yet.
+
+## Unit 3.2 - Flip Flops
+
+state[t] = function(state[t-1]) - this is a nice summary of sequential logic.
+
+Flip flops basically "flip" between two states, thus they are capable of storing a value. He shows an example of how to do a 1-bit register that changes on the cycle after a load signal has been received. Seems pretty straight forward, you would use a Mux and you would tie the output of the dff to the 2nd input of the mux and the 1st input is the signal you want to capture if you change, and load is the clock enable.
