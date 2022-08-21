@@ -11,3 +11,9 @@ Clock goes up and down at a fixed rate, each cycle of it going down and then up 
 state[t] = function(state[t-1]) - this is a nice summary of sequential logic.
 
 Flip flops basically "flip" between two states, thus they are capable of storing a value. He shows an example of how to do a 1-bit register that changes on the cycle after a load signal has been received. Seems pretty straight forward, you would use a Mux and you would tie the output of the dff to the 2nd input of the mux and the 1st input is the signal you want to capture if you change, and load is the clock enable.
+
+## Unit 3.3 - Memory Units
+
+Memory in this context can be Cache/RAM/etc..., Disks/memory sticks/etc..., volatile/non-volatile, etc... RAM is for data and instructions.
+
+He gives a demo of the simulator again but with the builtin DRegister (Clocked) chip.
