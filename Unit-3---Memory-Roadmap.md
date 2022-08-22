@@ -20,3 +20,13 @@ He gives a demo of the simulator again but with the builtin DRegister (Clocked) 
 
 ![image](https://user-images.githubusercontent.com/16388068/185824303-f6204c9a-dbe8-48d6-8ff0-6588c7fdbf0f.png)
 
+## Unit 3.4 - Counters
+
+Pretty good summary of a counter:
+
+![image](https://user-images.githubusercontent.com/16388068/185825253-d359551e-3dfc-41b0-871a-d04a79a3f1fc.png)
+
+Here's the design that I have to come up with:
+
+![image](https://user-images.githubusercontent.com/16388068/185825494-01b7630b-724d-4e0b-a841-c8bad2018f4c.png)
+
