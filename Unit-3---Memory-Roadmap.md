@@ -30,3 +30,30 @@ Here's the design that I have to come up with:
 
 ![image](https://user-images.githubusercontent.com/16388068/185825494-01b7630b-724d-4e0b-a841-c8bad2018f4c.png)
 
+## Unit 3.5 - Project 3 Overview
+
+We are given all chips from projects 1 and 2, and then we are also given a Data Flip-Flop (DFF Gate). The goal is to build the following chips:
+
+* Bit (1-Bit)
+* Register (16 1-Bits)
+* Ram8
+* Ram64
+* Ram512
+* Ram4k
+* Ram16k
+* PC (Program Counter)
+
+Some implementation tips:
+
+* 1-bit register = built from a DFF and a Mux
+* 16-bit register = build from 16 1-bit registers
+* 8-Register RAM = Feed the `in` value to all the registers simultaneously. Use mux/dmux chips to select the right register.
+* 64-Register RAM --> 16k-Register RAM = Start with RAM8 and put 8 of them together to make a RAM64, then do 8 RAM64s to make a RAM512, etc... All the way up to RAM16k. A RAM device can be built by grouping together smaller RAM parts. Think about RAM's address input as consisting of two fields:
+  * One field can be used to select a RAM-part.
+  * The other can be used to select a register within that RAM-part.
+* And you use mux/demux logic to effect the hierarchical addressing scheme for the 64-Register --> 16k-Register RAM chips.
+* Program Counter (PC):
+  * load = when high load the value from in[15:0] at each tock
+  * inc = when high  count + 1 each tock
+  * reset = when high resets to 0 at each tock
+* You can use a register chip, incrementor chip, and some other logic gates to make the PC chip.
