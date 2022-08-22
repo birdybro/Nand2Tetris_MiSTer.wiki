@@ -62,3 +62,7 @@ Best Practice Advice like before, but also:
 
 * Use the built-in chips because you are submitting them to the course.
 * keep the two directory structure as is (`a` and `b`).
+
+## Conclusion
+
+Passed with 100% score! :)
