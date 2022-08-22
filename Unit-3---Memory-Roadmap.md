@@ -58,8 +58,7 @@ Some implementation tips:
   * reset = when high resets to 0 at each tock
 * You can use a register chip, incrementor chip, and some other logic gates to make the PC chip.
 
-Best Practice Advice like before:
+Best Practice Advice like before, but also:
 
-* Implement chips in given order.
 * Use the built-in chips because you are submitting them to the course.
 * keep the two directory structure as is (`a` and `b`).
