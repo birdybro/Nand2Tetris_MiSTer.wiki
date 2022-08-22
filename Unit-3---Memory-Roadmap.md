@@ -16,4 +16,7 @@ Flip flops basically "flip" between two states, thus they are capable of storing
 
 Memory in this context can be Cache/RAM/etc..., Disks/memory sticks/etc..., volatile/non-volatile, etc... RAM is for data and instructions.
 
-He gives a demo of the simulator again but with the builtin DRegister (Clocked) chip.
+He gives a demo of the simulator again but with the builtin DRegister (Clocked) chip. Overall pretty simple. These are the memory chips we are going to make in this unit:
+
+![image](https://user-images.githubusercontent.com/16388068/185824303-f6204c9a-dbe8-48d6-8ff0-6588c7fdbf0f.png)
+
