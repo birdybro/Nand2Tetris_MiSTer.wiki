@@ -39,4 +39,11 @@ AM=D|M;JLT
 
 ## Unit 4.5 - Input / Output
 
+Just some general overview of the inputs and outputs I guess, easy?
+
 ![image](https://user-images.githubusercontent.com/16388068/186059354-e7c2def9-ff8a-4d64-876e-fa8738f70cc4.png)
+
+![image](https://user-images.githubusercontent.com/16388068/186059676-87fa0e59-ecb7-4bd8-8865-94f4a63d40d9.png)
+
+Looks like you have to draw the screen directly to memory, on and off bits positionally :P - That's pretty funny but I like it.
+
