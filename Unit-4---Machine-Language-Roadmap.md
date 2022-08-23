@@ -30,3 +30,12 @@ dest 101 = A register and RAM[A] (AM)
 comp 010101 = if a=0 then D|A else if a=1 D|M
 
 AM=D|M;JLT
+
+### An example Hack program
+
+![image](https://user-images.githubusercontent.com/16388068/186059076-aec84c9e-63f0-4976-81a7-ab549ad3e238.png)
+
+![image](https://user-images.githubusercontent.com/16388068/186059139-c955e21c-188a-400e-8bd8-68402d2e810b.png)
+
+## Unit 4.5 - Input / Output
+
