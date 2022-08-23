@@ -39,3 +39,4 @@ AM=D|M;JLT
 
 ## Unit 4.5 - Input / Output
 
+![image](https://user-images.githubusercontent.com/16388068/186059354-e7c2def9-ff8a-4d64-876e-fa8738f70cc4.png)
