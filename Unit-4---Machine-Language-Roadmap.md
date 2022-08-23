@@ -11,5 +11,22 @@ He just kinda talked about how machine languages work, which already makes sense
 
 Not a whole lot here I didn't already know, moving along.
 
-## Unit 4.3 - The Hack Machine Language
+## Unit 4.3 - The Hack Computer and Machine Language
 
+So just an overview of the fantasy hack machine language, doesn't seem very straight forward. Overall I'm going to have to just use it, the notes won't help me here.
+
+## Unit 4.4 - Hack Language Specification
+
+This video explains the mapping of the binary instructions to the mnemonic equivalents. Here's the complete specification, it's veyr short and sweet :)
+
+![image](https://user-images.githubusercontent.com/16388068/186058285-ec3d7d69-fe71-41fd-bbbc-6ea7585e7dd0.png)
+
+They asked me a quiz, what does 1111010101101100 map to given the chart above?
+
+I'll work backward just to organize everything.
+
+jump 100 = if out < 0 jump (JLT)  
+dest 101 = A register and RAM[A] (AM)  
+comp 010101 = if a=0 then D|A else if a=1 D|M
+
+AM=D|M;JLT
